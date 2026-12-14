@@ -15,6 +15,27 @@
         } catch (e) {
           // localStorage 不可用时保持默认中文
         }
+
+        // 首屏主题初始化：与 src/lib/theme.ts 的 key / 优先级保持一致，避免深色首屏白闪
+        try {
+          var stored = null;
+          try { stored = localStorage.getItem('dark-mode'); } catch (e) { /* localStorage 不可用，跟随系统 */ }
+          var dark;
+          if (stored === 'true' || stored === 'false') {
+            dark = stored === 'true';
+          } else {
+            try {
+              dark = !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+            } catch (e) { dark = false; }
+          }
+          var root = document.documentElement;
+          root.classList.toggle('dark', dark);
+          root.style.colorScheme = dark ? 'dark' : 'light';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', dark ? '#211f1c' : '#fbf5ea');
+        } catch (e) {
+          // 任何异常均回退浅色，不阻塞页面
+        }
       })();
     </script>
   </head>
