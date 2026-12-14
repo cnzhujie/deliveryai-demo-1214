@@ -4,6 +4,9 @@
 @tailwind utilities;
 
 :root { color: #211f1c; background: #fbf5ea; font-synthesis: none; }
+html.dark { color: #fbf5ea; background: #211f1c; }
+html.dark body { background: #211f1c; color: #fbf5ea; }
+html.dark ::selection { background: #c92f21; color: #ffddd8; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; min-height: 100vh; background: #fbf5ea; }
@@ -32,9 +35,13 @@ html * {
 
 @layer utilities {
   .safe-bottom { padding-bottom: max(1rem, env(safe-area-inset-bottom)); }
+  .safe-top { top: max(1rem, env(safe-area-inset-top)); }
   .paper-noise {
     background-image: radial-gradient(rgba(170, 110, 60, .08) .7px, transparent .7px);
     background-size: 12px 12px;
+  }
+  html.dark .paper-noise {
+    background-image: radial-gradient(rgba(255, 255, 255, .045) .7px, transparent .7px);
   }
   .scrollbar-none::-webkit-scrollbar { display: none; }
 }
